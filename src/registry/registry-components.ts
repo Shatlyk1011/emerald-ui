@@ -362,6 +362,17 @@ export const component: Registry = [
     ],
   },
   {
+    name: 'scroll-image-flow',
+    type: 'registry:component',
+    dependencies: ['gsap', '@gsap/react'],
+    files: [
+      {
+        path: 'components/emerald-ui-components/gsap-components/scroll-image-flow.tsx',
+        type: 'registry:component',
+      },
+    ],
+  },
+  {
     name: 'tooltip-cat',
     type: 'registry:component',
     files: [

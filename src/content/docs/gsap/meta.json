@@ -19,6 +19,7 @@
     "components/perspective-story-card",
     "components/sticky-cards-section",
     "components/morphing-highlighter",
+    "components/scroll-image-flow",
 
     "---Text---",
     "components/title-mask-effect",
