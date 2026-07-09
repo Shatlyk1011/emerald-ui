@@ -1,5 +1,5 @@
 /* New badge styling */
-a[href='/docs/gsap/components/vanishing-mouse-trail']::after,
+a[href='/docs/gsap/components/scroll-gallery-sweep']::after,
 a[href='/docs/gsap/components/scroll-float']::after {
   content: 'New';
   position: absolute;

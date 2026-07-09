@@ -13,6 +13,14 @@ import { Tooltip, TooltipContent } from '../ui/tooltip'
 
 const UPDATES = [
   {
+    id: '12',
+    date: '2026-07-09',
+    title: 'Scroll Gallery Sweep',
+    description:
+      'Images cascade in from the edge with staggered rotation, sweep horizontally with vertical scatter, and scale out as the page scrolls',
+    link: '/docs/gsap/components/scroll-gallery-sweep',
+  },
+  {
     id: '11',
     date: '2026-06-22',
     title: 'Scroll Float',
