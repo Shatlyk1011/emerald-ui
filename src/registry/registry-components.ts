@@ -362,12 +362,12 @@ export const component: Registry = [
     ],
   },
   {
-    name: 'scroll-image-flow',
+    name: 'scroll-gallery-sweep',
     type: 'registry:component',
     dependencies: ['gsap', '@gsap/react'],
     files: [
       {
-        path: 'components/emerald-ui-components/gsap-components/scroll-image-flow.tsx',
+        path: 'components/emerald-ui-components/gsap-components/scroll-gallery-sweep.tsx',
         type: 'registry:component',
       },
     ],

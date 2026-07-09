@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className='bg-background relative mt-14 flex min-h-svh items-start justify-center text-center font-sans'>
+    <main className='bg-background relative flex min-h-svh items-start justify-center text-center font-sans'>
       <div
         aria-hidden='true'
         className='pointer-events-none absolute inset-0 z-1 overflow-hidden mix-blend-multiply dark:mix-blend-screen'
