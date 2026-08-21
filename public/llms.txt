@@ -67,6 +67,9 @@ https://www.emerald-ui.com/docs/components/perspective-story-card
 **Pinned Scroll Fan** - Rounded cards reveal in a pinned rotating fan as the page scrolls
 https://www.emerald-ui.com/docs/components/pinned-scroll-fan
 
+**Pinned Text Rail** - A letter-by-letter reveal across a pinned horizontal text rail
+https://www.emerald-ui.com/docs/components/pinned-text-rail
+
 **Pricing** - Explore high quality pricing card components. Dark and Light modes available.
 https://www.emerald-ui.com/docs/components/pricing
 

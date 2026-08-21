@@ -317,6 +317,17 @@ export const component: Registry = [
     ],
   },
   {
+    name: 'pinned-text-rail',
+    type: 'registry:component',
+    dependencies: ['gsap', '@gsap/react'],
+    files: [
+      {
+        path: 'components/emerald-ui-components/gsap-components/pinned-text-rail.tsx',
+        type: 'registry:component',
+      },
+    ],
+  },
+  {
     name: 'scroll-float',
     type: 'registry:component',
     dependencies: ['gsap', '@gsap/react'],
