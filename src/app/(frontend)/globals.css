@@ -1,6 +1,5 @@
 /* New badge styling */
-a[href='/docs/gsap/components/scroll-gallery-sweep']::after,
-a[href='/docs/gsap/components/scroll-float']::after {
+a[href='/docs/gsap/pinned-text-rail']::after {
   content: 'New';
   position: absolute;
   z-index: 20;

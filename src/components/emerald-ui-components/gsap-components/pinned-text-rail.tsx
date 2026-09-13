@@ -8,7 +8,7 @@
  * @license: MIT
  * @website: https://emerald-ui.com
  */
-import { useRef } from 'react'
+import { useRef, type ComponentPropsWithoutRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -16,32 +16,36 @@ import { cn } from '@/lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface PinnedTextRailProps {
-  className?: string
-  lines?: string[]
+interface PinnedTextRailProps extends Omit<
+  ComponentPropsWithoutRef<'section'>,
+  'children'
+> {
+  lines?: readonly string[]
 }
 
 const DEFAULT_LINES = [
+  'Pinned Text Rail',
   'Ideas become visible',
-  'Motion makes meaning',
-  'Build what feels alive',
+  'Emerald UI Components',
 ]
 
 export default function PinnedTextRail({
   className,
   lines = DEFAULT_LINES,
+  ...sectionProps
 }: PinnedTextRailProps) {
   const rootRef = useRef<HTMLElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const linesRef = useRef<HTMLDivElement | null>(null)
-  const letterRefs = useRef<HTMLSpanElement[]>([])
 
   useGSAP(
     () => {
       const container = containerRef.current
       const rail = linesRef.current
-      const letters = letterRefs.current
-      if (!container || !rail || !letters.length) return
+      if (!container || !rail) return
+
+      const letters = rail.querySelectorAll<HTMLElement>('[data-pinned-letter]')
+      if (!letters.length) return
 
       const distance = Math.max(0, rail.scrollWidth - window.innerWidth)
       if (!distance) return
@@ -86,25 +90,15 @@ export default function PinnedTextRail({
         'bg-background text-foreground relative w-full overflow-hidden',
         className
       )}
-      aria-label='Pinned text rail animation'
+      {...sectionProps}
     >
       <div
         ref={containerRef}
-        className='relative flex h-svh w-full flex-col justify-end pb-[max(3rem,8vh)]'
+        className='relative flex h-svh w-full flex-col justify-end overflow-clip pb-[max(3rem,8vh)]'
       >
-        <div className='absolute top-0 left-0 flex items-center gap-4 p-6 sm:p-10'>
-          <div className='bg-primary text-primary-foreground grid size-16 place-items-center rounded-2xl text-2xl font-semibold shadow-lg sm:size-20'>
-            E
-          </div>
-          <p className='text-muted-foreground font-mono text-[10px] leading-relaxed tracking-[0.18em] uppercase sm:text-xs'>
-            <span className='text-foreground block'>Emerald studio</span>
-            <span className='block'>Signals in motion</span>
-          </p>
-        </div>
-
         <div
           ref={linesRef}
-          className='w-max px-[100vw] text-[clamp(4.5rem,11vw,11rem)] leading-[0.88] font-semibold tracking-[-0.07em] whitespace-nowrap uppercase'
+          className='w-max px-[100vw] text-[clamp(4.5rem,11vw,11rem)] leading-[0.88] font-semibold tracking-[-0.02em] whitespace-nowrap uppercase'
         >
           {lines.map((line, lineIndex) => (
             <p className='m-0' key={`${line}-${lineIndex}`}>
@@ -118,12 +112,7 @@ export default function PinnedTextRail({
                     className='inline-block overflow-hidden'
                     key={`${lineIndex}-${index}`}
                   >
-                    <span
-                      ref={(node) => {
-                        if (node) letterRefs.current.push(node)
-                      }}
-                      className='inline-block'
-                    >
+                    <span data-pinned-letter className='inline-block'>
                       {character}
                     </span>
                   </span>
