@@ -17,6 +17,7 @@
     "components/pinned-scroll-fan",
     "components/pinned-text-rail",
     "components/scroll-float",
+    "components/curved-scroll-reveal",
     "components/perspective-story-card",
     "components/sticky-cards-section",
     "components/morphing-highlighter",

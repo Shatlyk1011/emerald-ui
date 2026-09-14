@@ -339,6 +339,17 @@ export const component: Registry = [
     ],
   },
   {
+    name: 'curved-scroll-reveal',
+    type: 'registry:component',
+    dependencies: ['gsap', '@gsap/react'],
+    files: [
+      {
+        path: 'components/emerald-ui-components/gsap-components/curved-scroll-reveal.tsx',
+        type: 'registry:component',
+      },
+    ],
+  },
+  {
     name: 'perspective-story-card',
     type: 'registry:component',
     dependencies: ['gsap', '@gsap/react', 'lucide-react'],

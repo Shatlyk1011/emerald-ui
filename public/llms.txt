@@ -25,6 +25,9 @@ https://www.emerald-ui.com/docs/components/cards
 **Color Text Reveal** - Character-by-character color transition animation with accent highlights on scroll
 https://www.emerald-ui.com/docs/components/color-text-reveal
 
+**Curved Scroll Reveal** - Text follows nested arcs and reveals progressively as you scroll
+https://www.emerald-ui.com/docs/components/curved-scroll-reveal
+
 **Fancy Text Hover** - Scattered letter hover effect with floating animation
 https://www.emerald-ui.com/docs/components/fancy-text-hover
 
