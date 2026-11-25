@@ -67,16 +67,11 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    'inspiration-websites': InspirationWebsite;
     clients: Client;
     subscribers: Subscriber;
     newsletters: Newsletter;
-    media: Media;
-    categories: Category;
-    'website-style': WebsiteStyle;
     adminUsers: AdminUser;
     reports: Report;
-    'open-source-projects': OpenSourceProject;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,16 +79,11 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    'inspiration-websites': InspirationWebsitesSelect<false> | InspirationWebsitesSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     newsletters: NewslettersSelect<false> | NewslettersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    categories: CategoriesSelect<false> | CategoriesSelect<true>;
-    'website-style': WebsiteStyleSelect<false> | WebsiteStyleSelect<true>;
     adminUsers: AdminUsersSelect<false> | AdminUsersSelect<true>;
     reports: ReportsSelect<false> | ReportsSelect<true>;
-    'open-source-projects': OpenSourceProjectsSelect<false> | OpenSourceProjectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -130,79 +120,6 @@ export interface AdminUserAuthOperations {
     email: string;
     password: string;
   };
-}
-/**
- * Main collection for storing website inspiration entries. Automatically captures screenshots and favicons from provided URLs. Supports categorization, styling tags, and additional media attachments.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inspiration-websites".
- */
-export interface InspirationWebsite {
-  id: string;
-  title: string;
-  description: string;
-  category?: string | null;
-  style: string[];
-  /**
-   * Original website URL (for screenshots)
-   */
-  pageUrl?: string | null;
-  /**
-   * Screenshot URL (auto-generated from pageUrl)
-   */
-  imgUrl?: string | null;
-  /**
-   * Base64-encoded blurred placeholder (auto-generated from imgUrl)
-   */
-  imgPlaceholder?: string | null;
-  /**
-   * Original favicon URL
-   */
-  faviconUrl?: string | null;
-  /**
-   * Favicon URL (auto-generated from faviconUrl)
-   */
-  favicon?: string | null;
-  /**
-   * Additional media (video or image)
-   */
-  additionalMedia?: (string | null) | Media;
-  /**
-   * Pre-computed gradient color extracted from screenshot
-   */
-  gradientColor?: string | null;
-  isVisible?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Upload and manage additional media assets (images and videos) for inspiration websites. Media items are automatically linked to InspirationWebsites when pageUrl matches.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  /**
-   * The original website's url
-   */
-  pageUrl: string;
-  /**
-   * Type of media (auto-detected from file)
-   */
-  type?: ('image' | 'video') | null;
-  /**
-   * Upload image or video directly to Supabase
-   */
-  mediaUrl?: string | null;
-  altText?: string | null;
-  description?: string | null;
-  /**
-   * File size in bytes
-   */
-  size?: number | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * Manage client accounts and their subscription plans.
@@ -290,30 +207,6 @@ export interface Newsletter {
   createdAt: string;
 }
 /**
- * Manage website categories for organizing inspiration entries. Categories provide taxonomical classification to help filter and group websites by type or purpose.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: string;
-  category: string;
-  value: string;
-  order?: number | null;
-}
-/**
- * Define and manage style tags for inspiration websites. Style tags help categorize websites by visual design patterns, aesthetics, or UI/UX approaches (e.g., minimalist, glassmorphism, dark mode).
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "website-style".
- */
-export interface WebsiteStyle {
-  id: string;
-  style: string;
-  value: string;
-  order?: number | null;
-}
-/**
  * Manage admin panel users and their access permissions. Configure user roles (admin, moderator, guest) to control who can create, edit, and delete content.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -361,26 +254,6 @@ export interface Report {
   createdAt: string;
 }
 /**
- * Manage open source components to be featured on the open-source page.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "open-source-projects".
- */
-export interface OpenSourceProject {
-  id: string;
-  title: string;
-  description: string;
-  author: string;
-  linkToRepo: string;
-  linkToProject?: string | null;
-  imgUrl?: string | null;
-  type?: ('dashboard' | 'blog' | 'portfolio' | 'landing-page' | 'ecommerce' | 'other') | null;
-  ui?: ('shadcn' | 'mui' | 'chakra' | 'ant-design' | 'other') | null;
-  css?: ('tailwind' | 'scss' | 'bootstrap' | 'vanilla' | 'other') | null;
-  cms?: ('payload' | 'prisma' | 'supabase' | 'strapi' | 'sanity' | 'other') | null;
-  order?: number | null;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -405,10 +278,6 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
-        relationTo: 'inspiration-websites';
-        value: string | InspirationWebsite;
-      } | null)
-    | ({
         relationTo: 'clients';
         value: string | Client;
       } | null)
@@ -421,28 +290,12 @@ export interface PayloadLockedDocument {
         value: string | Newsletter;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
-      } | null)
-    | ({
-        relationTo: 'categories';
-        value: string | Category;
-      } | null)
-    | ({
-        relationTo: 'website-style';
-        value: string | WebsiteStyle;
-      } | null)
-    | ({
         relationTo: 'adminUsers';
         value: string | AdminUser;
       } | null)
     | ({
         relationTo: 'reports';
         value: string | Report;
-      } | null)
-    | ({
-        relationTo: 'open-source-projects';
-        value: string | OpenSourceProject;
       } | null)
     | ({
         relationTo: 'payload-kv';
@@ -492,26 +345,6 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inspiration-websites_select".
- */
-export interface InspirationWebsitesSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  category?: T;
-  style?: T;
-  pageUrl?: T;
-  imgUrl?: T;
-  imgPlaceholder?: T;
-  faviconUrl?: T;
-  favicon?: T;
-  additionalMedia?: T;
-  gradientColor?: T;
-  isVisible?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clients_select".
  */
 export interface ClientsSelect<T extends boolean = true> {
@@ -549,38 +382,6 @@ export interface NewslettersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  pageUrl?: T;
-  type?: T;
-  mediaUrl?: T;
-  altText?: T;
-  description?: T;
-  size?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories_select".
- */
-export interface CategoriesSelect<T extends boolean = true> {
-  category?: T;
-  value?: T;
-  order?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "website-style_select".
- */
-export interface WebsiteStyleSelect<T extends boolean = true> {
-  style?: T;
-  value?: T;
-  order?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "adminUsers_select".
  */
 export interface AdminUsersSelect<T extends boolean = true> {
@@ -615,23 +416,6 @@ export interface ReportsSelect<T extends boolean = true> {
   status?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "open-source-projects_select".
- */
-export interface OpenSourceProjectsSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  author?: T;
-  linkToRepo?: T;
-  linkToProject?: T;
-  imgUrl?: T;
-  type?: T;
-  ui?: T;
-  css?: T;
-  cms?: T;
-  order?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

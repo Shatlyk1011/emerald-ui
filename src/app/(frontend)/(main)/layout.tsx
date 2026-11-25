@@ -1,11 +1,12 @@
 import { Metadata } from 'next'
+import { siteConfig } from '@/lib/site-config'
 import Footer from '@/components/layout/footer'
 import Header from '@/components/layout/header'
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | Emerald UI - Inspiration Websites & Components',
-    default: 'Emerald UI - Inspiration Websites & Components',
+    template: '%s | Emerald UI',
+    default: siteConfig.name,
   },
 }
 

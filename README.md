@@ -1,10 +1,10 @@
-# Emerald UI - Inspiration Websites & JSX Components
+# Emerald UI - React Components
 
 <p align="center">
   <a href="https://emerald-ui.com/" target="_blank"><img height="360" src="public/emerald-ui.jpg" alt="Emerald UI image"></a>
 </p>
 
-**Emerald UI** is a specialized platform offering an inspirational gallery of website designs and a collection of stunning, interactive UI components. Built with top-tier modern web technologies, it allows developers to explore handpicked website screens (including dialogs and video previews) and seamlessly install finely-crafted components powered by motion and GSAP—directly via CLI.
+**Emerald UI** is an open-source library of interactive React components and animations built with GSAP and Framer Motion. Browse live demos and install individual components with the shadcn CLI.
 
 > Give it a ⭐️ on GitHub. It helps a lot and motivates for further projects!
 
@@ -17,17 +17,10 @@
 - **GSAP & Motion Collections:** Includes dedicated sections showcasing complex, beautiful animations built with GSAP and Framer Motion.
 - **Client-Side Validation:** Fully typed and validated client-side workflows using Zod.
 
-### 🌐 Inspiration Gallery
-
-- **Handpicked Websites:** A curated collection with high-quality screenshots and detailed video previews.
-- **Automated Capture (Scrnify):** Custom server-side Next.js hooks integrated with `api.scrnify.com` to automatically capture, process, and optimize website screenshots into WebP upon adding URLs via Payload CMS.
-- **Smart Color Extraction:** Dynamically extracts dominant/gradient colors from screenshots to adapt UI elements automatically.
-- **Advanced Filtering:** Easily filter inspiration galleries by specific categories or design styles.
-
 ### 🛠️ Architecture & Core
 
 - **Next.js & App Router:** Built leveraging Next.js capabilities with React 19.
-- **Enhanced Payload CMS:** Payload CMS v3 dashboard baked natively into the Next.js App router (`/admin`), seamlessly connected to Cloudflare R2 and MongoDB.
+- **Admin Dashboard:** Payload CMS v3 and MongoDB support issue reports and newsletter management at `/admin`.
 - **Optimized Performance:** Blazing fast experience via SSG (Static Site Generation), caching, and optimized Edge-ready deployments.
 - **Authentication:** Deep Supabase integration using SSR and Next.js route interceptors.
 - **Design System:** Powered by the brand new Tailwind CSS v4.
@@ -44,8 +37,6 @@
 - **CMS:** Payload CMS v3
 - **Database:** MongoDB
 - **Authentication:** Supabase (with SSR)
-- **File Storage:** Cloudflare R2 (Images, videos, favicons uploaded natively)
-- **State & Data:** Zustand & TanStack Query
 - **Email/Newsletter:** Plunk + Nodemailer + React Email Components
 - **Media Optimization:** Sharp
 - **Analytics:** PostHog
@@ -64,7 +55,7 @@ pnpm install
 
 ### 2. Environment Variables
 
-Copy the example environment file and fill in the necessary keys. Make sure to provide keys for Supabase, MongoDB, Payload CMS, and Cloudflare R2.
+Copy the example environment file and fill in the settings for Supabase, MongoDB, and Payload CMS.
 
 ```bash
 cp env.example .env
@@ -112,14 +103,13 @@ This project includes a set of AI workflows and skills stored in the `.agent` fo
 
 ## 🤝 Contributing
 
-Contributions of all kinds are welcome — new components, bug fixes, documentation improvements, or inspiration site additions!
+Contributions are welcome, including new components, bug fixes, and documentation improvements.
 
-| Type                 | Description                                     |
-| -------------------- | ----------------------------------------------- |
-| 🐛 Bug Fix           | Fix an existing issue or unexpected behavior    |
-| ✨ New Component     | Add a new UI component to the registry          |
-| 📚 Documentation     | Improve or add MDX docs for existing components |
-| 🌐 Inspiration Sites | Suggest or add new entries to the gallery       |
+| Type             | Description                                     |
+| ---------------- | ----------------------------------------------- |
+| 🐛 Bug Fix       | Fix an existing issue or unexpected behavior    |
+| ✨ New Component | Add a new UI component to the registry          |
+| 📚 Documentation | Improve or add MDX docs for existing components |
 
 To get started:
 

@@ -8,7 +8,7 @@ import { Input } from '../ui/input'
 
 const DYNAMIC_LABELS = [
   'emerald ui',
-  'website inspirations',
+  'react components',
   'component generation',
   'ui design',
 ]

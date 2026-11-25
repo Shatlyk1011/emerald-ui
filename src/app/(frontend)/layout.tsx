@@ -7,7 +7,6 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import WhatsNewModal from '@/components/WhatsNewModal'
 import Analytics from '@/components/_providers/dynamicAnalitics'
 import { Providers as PostHogProvider } from '@/components/_providers/post-hog'
-import TanstackQueryProvider from '@/components/_providers/tanstack-query'
 import ThemeProvider from '@/components/_providers/theme-provider'
 import { UserProvider } from '@/components/_providers/user-provider'
 import './globals.css'
@@ -53,6 +52,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteConfig.name,
     description: siteConfig.description,
+    images: [siteConfig.ogImage],
   },
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
@@ -94,10 +94,8 @@ export default function RootLayout({
                 disableTransitionOnChange
               >
                 <TooltipProvider>
-                  <TanstackQueryProvider>
-                    {children}
-                    {modal}
-                  </TanstackQueryProvider>
+                  {children}
+                  {modal}
                 </TooltipProvider>
               </ThemeProvider>
             </RootProvider>

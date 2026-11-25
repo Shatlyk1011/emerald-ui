@@ -32,9 +32,6 @@ const SubmitIssueDialog = dynamic(
   }
 )
 
-const gsapComponents = '/docs/gsap'
-const websiteCollections = '/website-collections'
-
 interface Props {
   isFumadocs?: boolean
 }
@@ -97,23 +94,9 @@ const Header: FC<Props> = ({ isFumadocs }) => {
           <ul className='-tracking-one max-md:bg-secondary flex items-center text-sm font-medium max-md:w-full max-md:flex-col max-md:gap-3 max-md:pt-40 max-md:text-base'>
             <li>
               <Link
-                href={websiteCollections}
+                href='/docs'
                 onClick={closeMenu}
-                className={cn(
-                  'hover:text-foreground min-h-10 rounded-md px-3 py-2 text-nowrap transition ease-out max-sm:px-2'
-                )}
-              >
-                Website Collections
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href={gsapComponents}
-                onClick={closeMenu}
-                className={cn(
-                  'hover:text-foreground min-h-10 rounded-md px-3 py-2 text-nowrap transition ease-out max-sm:px-2'
-                )}
+                className='hover:text-foreground min-h-10 rounded-md px-3 py-2 text-nowrap transition ease-out max-sm:px-2'
               >
                 <TextShimmer
                   duration={7}
@@ -124,18 +107,6 @@ const Header: FC<Props> = ({ isFumadocs }) => {
                 </TextShimmer>
               </Link>
             </li>
-
-            {/* <li>
-              <Link
-                href={openSource}
-                onClick={closeMenu}
-                className={cn(
-                  'hover:text-foreground min-h-10 rounded-md px-3 py-2 text-nowrap transition ease-out max-sm:px-2'
-                )}
-              >
-                Open Source
-              </Link>
-            </li> */}
           </ul>
         </nav>
 

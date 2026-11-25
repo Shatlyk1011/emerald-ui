@@ -5,9 +5,9 @@ import TextShimmer from '@/components/ui/text-shimmer'
 import Lightfall from '@/components/Lightfall'
 
 export const metadata: Metadata = {
-  title: 'Emerald UI - Copy-ready React Components',
+  title: 'Copy-ready React Components',
   description:
-    'Install polished JSX components, motion effects, cards, buttons, inputs, pricing sections, and website inspiration from Emerald UI.',
+    'Browse and install Emerald UI React components and animations built with GSAP and Framer Motion.',
 }
 
 export default function Home() {
@@ -50,7 +50,8 @@ export default function Home() {
         </h1>
 
         <p className='text-muted-foreground mt-6 max-w-2xl text-xl leading-8 text-balance max-sm:text-base max-sm:leading-7'>
-          Install polished JSX components. Edit them like your own.
+          Install customizable React components built with GSAP and Framer
+          Motion.
         </p>
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
@@ -58,14 +59,14 @@ export default function Home() {
             href='/docs'
             className='bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium shadow-sm transition-colors'
           >
-            Browse Components
+            Framer Motion Components
             <ArrowRight className='size-4' />
           </Link>
           <Link
-            href='/website-collections'
+            href='/docs/gsap'
             className='border-border bg-background hover:bg-accent hover:text-accent-foreground inline-flex h-11 items-center justify-center rounded-full border px-6 text-sm font-medium shadow-sm transition-colors'
           >
-            Website Collections
+            GSAP Components
           </Link>
         </div>
       </div>

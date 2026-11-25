@@ -17,18 +17,18 @@ interface ThreeDMarqueeProps {
 }
 
 const defaultImages = [
-  'https://images.emerald-ui.com/bellakitchenware-com-.webp',
-  'https://images.emerald-ui.com/graza.webp',
-  'https://images.emerald-ui.com/dolce-gabbana.webp',
-  'https://images.emerald-ui.com/screenshot-2026-03-09-at-18.07.53.webp',
-  'https://images.emerald-ui.com/screenshot-2026-03-09-at-18.00.33.webp',
-  'https://images.emerald-ui.com/www-neonrated-com-.webp',
-  'https://images.emerald-ui.com/freshman-tv-.webp',
-  'https://images.emerald-ui.com/www-newyorker-com-.webp',
-  'https://images.emerald-ui.com/www-zipline-com-.webp',
-  'https://images.emerald-ui.com/www-yellowbirdfoods-com-.webp',
-  'https://images.emerald-ui.com/cassettemusic.webp',
-  'https://images.emerald-ui.com/giga-ai-.webp',
+  'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
+  'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80',
+  'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&q=80',
+  'https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=600&q=80',
+  'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80',
+  'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80',
+  'https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=600&q=80',
+  'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80',
+  'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80',
+  'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&q=80',
+  'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&q=80',
+  'https://images.unsplash.com/photo-1504700610630-ac6aba3536d3?w=600&q=80',
 ]
 
 const ThreeDMarquee = ({

@@ -1,8 +1,8 @@
 const totalComponents = 52
 
 export const siteConfig = {
-  name: 'Emerald UI - Inspiration Websites & Components',
-  description: `A modern UI design inspiration websites and collection of ${totalComponents}+ components free and open source built with Next.js, React, Tailwind CSS, GSAP, and Motion.`,
+  name: 'Emerald UI - React Components',
+  description: `Browse ${totalComponents}+ free, open-source React components and animations built with Tailwind CSS, GSAP, and Framer Motion.`,
   github: 'https://github.com/shatlyk1011',
   githubRepo: 'https://github.com/shatlyk1011/emerald-ui',
   siteUrl: 'https://emerald-ui.com',

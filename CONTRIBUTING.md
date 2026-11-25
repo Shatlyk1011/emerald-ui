@@ -49,14 +49,13 @@ By participating in this project, you agree to be respectful, constructive, and 
 
 ## Ways to Contribute
 
-| Type                 | Description                                           |
-| -------------------- | ----------------------------------------------------- |
-| 🐛 Bug Fix           | Fix an existing issue or unexpected behavior          |
-| ✨ New Component     | Add a new UI component to the registry                |
-| 📚 Documentation     | Improve or add MDX docs for existing components       |
-| 🎨 Design            | Improve aesthetics, responsiveness, or accessibility  |
-| 🤖 AI Workflows      | Add or improve agent skills/workflows in `.agent/`    |
-| 🌐 Inspiration Sites | Suggest or add new entries to the inspiration gallery |
+| Type             | Description                                          |
+| ---------------- | ---------------------------------------------------- |
+| 🐛 Bug Fix       | Fix an existing issue or unexpected behavior         |
+| ✨ New Component | Add a new UI component to the registry               |
+| 📚 Documentation | Improve or add MDX docs for existing components      |
+| 🎨 Design        | Improve aesthetics, responsiveness, or accessibility |
+| 🤖 AI Workflows  | Add or improve agent skills/workflows in `.agent/`   |
 
 ---
 
