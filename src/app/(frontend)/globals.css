@@ -1,5 +1,5 @@
 /* New badge styling */
-a[href='/docs/gsap/components/pinned-text-rail']::after {
+a[href='/docs/gsap/components/curved-scroll-reveal']::after {
   content: 'New';
   position: absolute;
   z-index: 20;
