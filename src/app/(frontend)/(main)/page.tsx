@@ -17,6 +17,14 @@ export default function Home() {
         aria-hidden='true'
         className='pointer-events-none absolute inset-0 z-1 overflow-hidden mix-blend-multiply dark:mix-blend-screen'
       >
+        <div
+          className='absolute inset-0 text-emerald-700/20 dark:hidden'
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
+          }}
+        />
         <Lightfall
           colors={['#047857', '#059669', '#10b981', '#34d399']}
           speed={0.15}

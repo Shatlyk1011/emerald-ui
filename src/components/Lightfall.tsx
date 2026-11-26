@@ -267,9 +267,9 @@ const Lightfall = ({
   const mouseTargetRef = useRef<[number, number]>([0, 0])
   const lastTimeRef = useRef(0)
 
-  const { theme } = useTheme()
+  const { resolvedTheme } = useTheme()
 
-  const isLight = theme === 'light'
+  const isLight = resolvedTheme === 'light'
 
   useEffect(() => {
     const container = containerRef.current

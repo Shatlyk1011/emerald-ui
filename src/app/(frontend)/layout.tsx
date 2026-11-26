@@ -7,7 +7,6 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import WhatsNewModal from '@/components/WhatsNewModal'
 import Analytics from '@/components/_providers/dynamicAnalitics'
 import { Providers as PostHogProvider } from '@/components/_providers/post-hog'
-import ThemeProvider from '@/components/_providers/theme-provider'
 import { UserProvider } from '@/components/_providers/user-provider'
 import './globals.css'
 import './tailwind.css'
@@ -86,18 +85,14 @@ export default function RootLayout({
       >
         <PostHogProvider>
           <UserProvider>
-            <RootProvider search={{ enabled: false }}>
-              <ThemeProvider
-                attribute='class'
-                defaultTheme='system'
-                enableSystem
-                disableTransitionOnChange
-              >
-                <TooltipProvider>
-                  {children}
-                  {modal}
-                </TooltipProvider>
-              </ThemeProvider>
+            <RootProvider
+              search={{ enabled: false }}
+              theme={{ defaultTheme: 'dark' }}
+            >
+              <TooltipProvider>
+                {children}
+                {modal}
+              </TooltipProvider>
             </RootProvider>
           </UserProvider>
           <WhatsNewModal />
