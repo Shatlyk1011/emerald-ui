@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles, Waves, X } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '../ui/button'
 import {
@@ -10,7 +10,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '../ui/dialog'
-import { ScrollArea } from '../ui/scroll-area'
 
 const UPDATES = [
   {
@@ -114,7 +113,13 @@ const UPDATES = [
   },
 ]
 
-const WhatsNewModal = () => {
+const [latestUpdate, ...previousUpdates] = UPDATES
+const updateDate = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+})
+
+export default function WhatsNewModal() {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -124,54 +129,118 @@ const WhatsNewModal = () => {
         </Button>
       </DialogTrigger>
 
-      <DialogContent className='max-w-lg'>
-        <DialogHeader>
-          <DialogTitle className='text-xl'>What&apos;s New</DialogTitle>
-          <DialogDescription className='sr-only'>
-            Recent Emerald UI releases and component updates.
-          </DialogDescription>
+      <DialogContent
+        showCloseButton={false}
+        className='text-foreground max-sm:data-[state=closed]:slide-out-to-bottom-4 max-sm:data-[state=closed]:zoom-out-100 max-sm:data-[state=open]:slide-in-from-bottom-4 max-sm:data-[state=open]:zoom-in-100 top-auto bottom-0 left-0 flex max-h-[calc(100dvh-1rem)] w-full translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-t-3xl rounded-b-none border-b-0 p-0 shadow-2xl motion-reduce:data-[state=closed]:animate-none motion-reduce:data-[state=open]:animate-none max-sm:max-w-none sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-h-[min(42rem,calc(100dvh-3rem))] sm:max-w-xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:border-b'
+      >
+        <DialogHeader className='border-border shrink-0 flex-row items-center gap-3.5 border-b px-5 py-4 text-left sm:px-6'>
+          <span className='bg-primary/10 text-primary grid size-10 shrink-0 place-items-center rounded-xl'>
+            <Sparkles aria-hidden='true' className='size-5' />
+          </span>
+          <div className='min-w-0 flex-1'>
+            <DialogTitle className='text-xl tracking-tight'>
+              What&apos;s New
+            </DialogTitle>
+            <DialogDescription className='mt-1 text-xs sm:text-sm'>
+              The latest additions to Emerald UI.
+            </DialogDescription>
+          </div>
+          <DialogClose asChild>
+            <Button
+              variant='ghost'
+              size='icon-lg'
+              className='text-muted-foreground size-11 rounded-xl'
+            >
+              <X aria-hidden='true' className='size-5' />
+              <span className='sr-only'>Close updates</span>
+            </Button>
+          </DialogClose>
         </DialogHeader>
 
-        <ScrollArea>
-          <ul className='max-h-[min(40rem,65dvh)] space-y-10 p-5'>
-            {UPDATES.map((update) => (
-              <li
-                key={update.id}
-                className='border-muted relative border-l-2 pl-4'
-              >
-                <span className='bg-foreground absolute top-1 -left-[5px] h-2 w-2 rounded-full' />
-                <div className='flex flex-col gap-1'>
+        <div className='scrollbar-thin min-h-0 overflow-y-auto overscroll-y-contain px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6'>
+          <section className='border-primary/20 bg-primary/5 relative isolate overflow-hidden rounded-2xl border p-4 sm:p-5'>
+            <Waves
+              aria-hidden='true'
+              strokeWidth={0.65}
+              className='text-primary/15 pointer-events-none absolute -right-5 -bottom-10 -z-10 size-40 -rotate-12 sm:size-48'
+            />
+            <div className='text-primary mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs'>
+              <span className='bg-background rounded-full px-2.5 py-1 font-semibold ring-1 ring-current/20 ring-inset'>
+                Latest release
+              </span>
+              <time dateTime={latestUpdate.date} className='font-mono'>
+                {updateDate.format(new Date(latestUpdate.date))}
+              </time>
+            </div>
+            <h3 className='text-xl leading-tight font-semibold tracking-tight sm:text-2xl'>
+              {latestUpdate.title}
+            </h3>
+            <p className='text-muted-foreground mt-1.5 max-w-[37ch] text-sm leading-relaxed'>
+              {latestUpdate.description}
+            </p>
+            {latestUpdate.link && (
+              <DialogClose asChild>
+                <Button asChild className='mt-4 h-11 rounded-lg sm:h-9'>
+                  <Link href={latestUpdate.link}>
+                    View component
+                    <ArrowRight aria-hidden='true' className='size-4' />
+                  </Link>
+                </Button>
+              </DialogClose>
+            )}
+          </section>
+
+          <h3 className='text-muted-foreground mt-6 mb-2 px-2 text-xs font-semibold tracking-wide'>
+            Earlier updates
+          </h3>
+          <ul className='divide-border divide-y'>
+            {previousUpdates.map((update) => {
+              const titleId = `whats-new-update-${update.id}`
+              const summary = (
+                <div className='min-w-0 flex-1'>
                   <time
                     dateTime={update.date}
-                    className='text-muted-foreground font-mono text-sm font-medium'
+                    className='text-muted-foreground font-mono text-xs'
                   >
-                    {update.date}
+                    {updateDate.format(new Date(update.date))}
                   </time>
-                  <h3 className='text-base leading-tight font-medium'>
+                  <h4
+                    id={titleId}
+                    className='group-hover:text-primary mt-1 text-sm leading-snug font-semibold'
+                  >
                     {update.title}
-                  </h3>
-
-                  <p className='text-muted-foreground text-sm sm:max-w-[80%]'>
+                  </h4>
+                  <p className='text-muted-foreground mt-1 text-sm leading-relaxed'>
                     {update.description}
                   </p>
-                  {update.link && (
+                </div>
+              )
+
+              return (
+                <li key={update.id} className='py-1'>
+                  {update.link ? (
                     <DialogClose asChild>
                       <Link
                         href={update.link}
-                        aria-label={`View details for ${update.title}`}
-                        className='text-primary mt-1 inline-flex w-fit items-center gap-1 font-mono text-xs hover:underline'
+                        aria-labelledby={titleId}
+                        className='group hover:bg-muted/60 focus-visible:ring-ring flex items-center gap-4 rounded-xl px-2 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-inset'
                       >
-                        View details
+                        {summary}
+                        <ArrowRight
+                          aria-hidden='true'
+                          className='text-muted-foreground group-hover:text-primary size-4 shrink-0'
+                        />
                       </Link>
                     </DialogClose>
+                  ) : (
+                    <div className='px-2 py-2.5'>{summary}</div>
                   )}
-                </div>
-              </li>
-            ))}
+                </li>
+              )
+            })}
           </ul>
-        </ScrollArea>
+        </div>
       </DialogContent>
     </Dialog>
   )
 }
-export default WhatsNewModal

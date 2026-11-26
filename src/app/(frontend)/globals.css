@@ -1,5 +1,6 @@
 /* New badge styling */
-a[href='/docs/gsap/components/curved-scroll-reveal']::after {
+:is(#nd-sidebar, #nd-sidebar-mobile)
+  a[href='/docs/gsap/components/curved-scroll-reveal']::after {
   content: 'New';
   position: absolute;
   z-index: 20;
