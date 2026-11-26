@@ -6,7 +6,7 @@ import { GsapComponents, MotionComponents, UsefulLinks } from './footerLinks'
 export default function Footer() {
   return (
     <footer className='bg-card/80 w-full border-t'>
-      <div className='mx-auto max-w-400 px-20 pt-40 pb-24 max-lg:px-16 max-lg:py-16 max-sm:px-5 max-sm:py-12'>
+      <div className='mx-auto max-w-400 px-20 pt-20 pb-12 max-lg:px-16 max-lg:py-16 max-sm:px-5 max-sm:py-12'>
         <div className='flex justify-between gap-8'>
           <div className='mb-4 flex max-w-max flex-col items-start justify-center gap-0'>
             <Logo
