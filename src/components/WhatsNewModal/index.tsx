@@ -1,17 +1,25 @@
-import { TooltipTrigger } from '@radix-ui/react-tooltip'
-import { Info } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import Link from 'next/link'
+import { Button } from '../ui/button'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '../ui/dialog'
 import { ScrollArea } from '../ui/scroll-area'
-import { Tooltip, TooltipContent } from '../ui/tooltip'
 
 const UPDATES = [
+  {
+    id: '13',
+    date: '2026-09-14',
+    title: 'Curved Scroll Reveal',
+    description: 'Reveal custom text along curved SVG paths as you scroll.',
+    link: '/docs/gsap/components/curved-scroll-reveal',
+  },
   {
     id: '12',
     date: '2026-07-09',
@@ -109,59 +117,60 @@ const UPDATES = [
 const WhatsNewModal = () => {
   return (
     <Dialog>
-      <Tooltip>
-        <TooltipTrigger
-          asChild
-          className='bg-foreground text-background fixed right-10 bottom-10 rounded-full p-2'
-        >
-          <DialogTrigger>
-            <Info className='size-6' />
-          </DialogTrigger>
-        </TooltipTrigger>
-
-        <TooltipContent className='text-sm font-medium'>
+      <DialogTrigger asChild>
+        <Button className='bg-foreground text-background hover:bg-foreground/90 fixed right-4 bottom-4 z-40 h-11 rounded-full shadow-md sm:right-10 sm:bottom-10'>
+          <Sparkles aria-hidden='true' className='size-4' />
           What&apos;s New
-        </TooltipContent>
+        </Button>
+      </DialogTrigger>
 
-        <DialogContent className='max-w-lg'>
-          <DialogHeader>
-            <DialogTitle className='text-xl'>What&apos;s new</DialogTitle>
-          </DialogHeader>
+      <DialogContent className='max-w-lg'>
+        <DialogHeader>
+          <DialogTitle className='text-xl'>What&apos;s New</DialogTitle>
+          <DialogDescription className='sr-only'>
+            Recent Emerald UI releases and component updates.
+          </DialogDescription>
+        </DialogHeader>
 
-          <ScrollArea>
-            <ul className='max-h-160 flex-1 space-y-10 p-5'>
-              {UPDATES.map((update) => (
-                <li
-                  key={update.title}
-                  className='border-muted relative border-l-2 pl-4'
-                >
-                  <span className='bg-foreground absolute top-1 -left-[5px] h-2 w-2 rounded-full' />
-                  <div className='flex flex-col gap-1'>
-                    <span className='text-muted-foreground font-mono text-sm font-medium'>
-                      {update.date}
-                    </span>
-                    <h3 className='text-base leading-tight font-medium'>
-                      {update.title}
-                    </h3>
+        <ScrollArea>
+          <ul className='max-h-[min(40rem,65dvh)] space-y-10 p-5'>
+            {UPDATES.map((update) => (
+              <li
+                key={update.id}
+                className='border-muted relative border-l-2 pl-4'
+              >
+                <span className='bg-foreground absolute top-1 -left-[5px] h-2 w-2 rounded-full' />
+                <div className='flex flex-col gap-1'>
+                  <time
+                    dateTime={update.date}
+                    className='text-muted-foreground font-mono text-sm font-medium'
+                  >
+                    {update.date}
+                  </time>
+                  <h3 className='text-base leading-tight font-medium'>
+                    {update.title}
+                  </h3>
 
-                    <p className='text-muted-foreground max-w-[80%] text-sm'>
-                      {update.description}
-                    </p>
-                    {update.link && (
+                  <p className='text-muted-foreground text-sm sm:max-w-[80%]'>
+                    {update.description}
+                  </p>
+                  {update.link && (
+                    <DialogClose asChild>
                       <Link
                         href={update.link}
+                        aria-label={`View details for ${update.title}`}
                         className='text-primary mt-1 inline-flex w-fit items-center gap-1 font-mono text-xs hover:underline'
                       >
                         View details
                       </Link>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </ScrollArea>
-        </DialogContent>
-      </Tooltip>
+                    </DialogClose>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </ScrollArea>
+      </DialogContent>
     </Dialog>
   )
 }
