@@ -341,6 +341,8 @@ export const component: Registry = [
   {
     name: 'curved-scroll-reveal',
     type: 'registry:component',
+    description:
+      'Reveal custom text along curved SVG paths as the page scrolls.',
     dependencies: ['gsap', '@gsap/react'],
     files: [
       {
