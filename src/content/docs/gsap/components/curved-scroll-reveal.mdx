@@ -7,6 +7,26 @@ full: true
 
 import CurvedScrollReveal from '@/components/emerald-ui-components/gsap-components/curved-scroll-reveal'
 
-<Preview link='gsap-components/curved-scroll-reveal'>
-  <CurvedScrollReveal />
+<Preview link='gsap-components/curved-scroll-reveal' isBlock>
+  <CurvedScrollReveal
+    text={['Gather the fragments', 'Find the pattern', 'Give it form']}
+    className='h-[65svh] bg-emerald-950 text-emerald-100'
+  />
 </Preview>
+
+## Usage
+
+Pass one phrase to repeat it across five arcs, or an array to reveal one line per arc.
+
+```tsx
+import CurvedScrollReveal from '@/components/ui/curved-scroll-reveal'
+
+export default function StudioIntro() {
+  return (
+    <CurvedScrollReveal
+      text={['Gather the fragments', 'Find the pattern', 'Give it form']}
+      className='h-[65svh] bg-emerald-950 text-emerald-100'
+    />
+  )
+}
+```

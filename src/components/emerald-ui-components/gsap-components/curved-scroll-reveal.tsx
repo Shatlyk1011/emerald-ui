@@ -1,106 +1,143 @@
 'use client'
 
-import { useRef } from 'react'
+/**
+ * @author: @shatlyk1011
+ * @description: Scroll-driven text reveal along a stack of SVG arcs
+ * @version: 1.1.0
+ * @date: 2026-11-26
+ * @license: MIT
+ * @website: https://emerald-ui.com
+ */
+import { useId, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { cn } from '@/lib/utils'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+interface CurvedScrollRevealProps {
+  /** A single phrase repeats on five arcs. An array gives each arc its own line. */
+  text?: string | readonly string[]
+  className?: string
+}
 
 export default function CurvedScrollReveal({
-  className,
   text = 'Ideas become visible when you give them room to move',
-}: {
-  className?: string
-  text?: string
-}) {
-  const root = useRef<HTMLElement>(null)
+  className,
+}: CurvedScrollRevealProps) {
+  const scene = useRef<HTMLElement>(null)
+  const pathId = useId()
+  const lines = typeof text === 'string' ? Array<string>(5).fill(text) : text
+  const hasText = lines.some((line) => line.trim())
+
   useGSAP(
     () => {
-      const arcs = gsap.utils.toArray<SVGGElement>('[data-arc]', root.current)
-      const master = gsap.timeline({
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: '+=500%',
-          pin: true,
-          scrub: 1,
-        },
+      const section = scene.current
+      if (!section) return
+
+      const path = section.querySelector('path')!
+      const maxLength = path.getTotalLength() - 24
+      section.querySelectorAll('textPath').forEach((label) => {
+        if (label.getComputedTextLength() > maxLength) {
+          gsap.set(label, { attr: { textLength: maxLength } })
+        }
       })
-      arcs.forEach((arc, index) => {
-        const path = arc.querySelector('path')
-        const label = arc.querySelector('textPath')
-        if (!path || !label) return
-        const content = label.textContent || ''
-        label.textContent = ''
-        master.to(
-          arc,
-          {
-            rotation: 0,
-            transformOrigin: '50% 50%',
-            duration: 2,
-            ease: 'power2.inOut',
-            onUpdate: () => {
-              label.textContent = content.slice(
-                0,
-                Math.floor(
-                  master.progress() * content.length * arcs.length -
-                    index * content.length
-                )
-              )
-            },
+
+      const media = gsap.matchMedia()
+      media.add('(prefers-reduced-motion: no-preference)', () => {
+        const arcs = section.querySelectorAll<SVGGElement>('[data-arc]')
+        const timeline = gsap.timeline({
+          defaults: { duration: 1, ease: 'none' },
+          scrollTrigger: {
+            trigger: section,
+            start: 'center center',
+            end: () => '+=' + section.clientHeight * arcs.length,
+            pin: true,
+            scrub: true,
+            invalidateOnRefresh: true,
           },
-          index * (1 / arcs.length)
-        )
+        })
+
+        arcs.forEach((arc, index) => {
+          timeline
+            .from(arc, { rotation: 12, svgOrigin: '420 120' }, index)
+            .from(arc.querySelector('rect'), { attr: { width: 0 } }, index)
+        })
       })
-      return () => master.kill()
+      return () => media.revert()
     },
-    { scope: root }
+    { scope: scene, dependencies: [text], revertOnUpdate: true }
   )
+
+  if (!hasText) return null
+
   return (
-    <section
-      ref={root}
-      className={cn(
-        'relative flex h-screen items-center justify-center overflow-hidden bg-slate-950 text-cyan-100',
-        className
-      )}
-    >
-      <p className='absolute top-8 text-sm tracking-[0.35em] text-cyan-200/60 uppercase'>
-        Scroll to reveal
-      </p>
-      <div className='w-[min(78vw,52rem)]'>
-        <svg viewBox='0 0 845 80' className='overflow-visible'>
+    <div className='w-full'>
+      <section
+        ref={scene}
+        className={cn(
+          'relative grid h-svh w-full place-items-center overflow-hidden bg-slate-950 text-cyan-100',
+          className
+        )}
+      >
+        <p className='sr-only'>
+          {typeof text === 'string' ? text : text.join(' ')}
+        </p>
+        <p
+          aria-hidden='true'
+          className='absolute top-8 text-xs tracking-[0.3em] uppercase motion-reduce:hidden'
+        >
+          Scroll to reveal
+        </p>
+        <svg
+          aria-hidden='true'
+          viewBox={`-30 0 900 ${220 + (lines.length - 1) * 64}`}
+          className='h-3/4 w-11/12 max-w-4xl'
+        >
           <defs>
-            <path
-              id='curved-scroll-path'
-              d='M0 74C135 25 278 0 423 0s288 25 422 74'
-            />
+            <path id={pathId} d='M0 150 Q420 -30 840 150' />
           </defs>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <g
-              key={i}
-              data-arc
-              style={{
-                transform: `rotate(${20 + i * 8}deg) scale(${1 - i * 0.1})`,
-              }}
-            >
-              <use
-                href='#curved-scroll-path'
-                fill='none'
-                stroke='currentColor'
-                strokeOpacity='.12'
-              />
-              <text
-                fontSize={Math.round(65 / (1 - i * 0.1))}
-                fill='currentColor'
+          {lines.map((line, index) => {
+            const clipId = `${pathId}-clip-${index}`
+            const scale = 1 - (0.24 * index) / Math.max(1, lines.length - 1)
+            return (
+              <g
+                key={index}
+                transform={`translate(${420 * (1 - scale)} ${64 * index}) scale(${scale})`}
               >
-                <textPath href='#curved-scroll-path'>{text}</textPath>
-              </text>
-            </g>
-          ))}
+                <g data-arc=''>
+                  <defs>
+                    <clipPath id={clipId} clipPathUnits='objectBoundingBox'>
+                      <rect width='1' height='1' />
+                    </clipPath>
+                  </defs>
+                  <use
+                    href={`#${pathId}`}
+                    fill='none'
+                    stroke='currentColor'
+                    strokeOpacity='.15'
+                  />
+                  <text
+                    fontSize='52'
+                    fill='currentColor'
+                    textAnchor='middle'
+                    clipPath={`url(#${clipId})`}
+                  >
+                    <textPath
+                      href={`#${pathId}`}
+                      startOffset='50%'
+                      lengthAdjust='spacingAndGlyphs'
+                    >
+                      {line}
+                    </textPath>
+                  </text>
+                </g>
+              </g>
+            )
+          })}
         </svg>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }
